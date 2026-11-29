@@ -34,7 +34,9 @@ describe('Movie', function() {
     cy.wait('@movieDetails');
     cy.get('@toggle').should('have.attr', 'aria-expanded', 'true');
     cy.get('.video').should('be.visible').and('contain', 'Trailer');
-    cy.get('.video__player').should('have.attr', 'title', 'Trailer');
+    cy.get('.video__player')
+      .should('have.attr', 'title', 'Trailer')
+      .and('have.attr', 'src', 'https://www.youtube-nocookie.com/embed/abc');
     cy.get('.reviews').should('be.visible').and('contain', 'Jane').and('contain', 'Great movie');
     cy.get('.similar-movies').should('be.visible').and('contain', 'Movie 9001');
 

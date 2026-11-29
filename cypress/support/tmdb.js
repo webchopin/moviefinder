@@ -35,5 +35,5 @@ export function mockTmdb({ delay = 0, totalPages = 5 } = {}) {
     }).as('movieDetails');
 
     cy.intercept('GET', 'https://image.tmdb.org/**', { statusCode : 204 });
-    cy.intercept('GET', 'https://www.youtube.com/embed/**', '<html></html>');
+    cy.intercept('GET', 'https://www.youtube-nocookie.com/embed/**', '<html></html>');
 }
