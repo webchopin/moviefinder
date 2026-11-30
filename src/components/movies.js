@@ -49,12 +49,15 @@ export default class Movies {
   }
 
   _addMovieToList(movie, genres) {
+    // Skip genre ids missing from the genres list, instead of showing "undefined"
+    const genreNames = (movie.genre_ids ?? []).map(id => genres[id]).filter(Boolean);
+    const releaseYear = movie.release_date ? movie.release_date.slice(0, 4) : 'Unknown date';
     return `
       <div class="movie" data-js="movie-${movie.id}">
-        <img class="movie__img" src="${movie.poster_path ? imageURL(movie.poster_path): 'https://placehold.co/200x300'}" alt="Poster of ${escapeHTML(movie.title)}" width="200" height="300" loading="lazy">
+        <img class="movie__img" src="${movie.poster_path ? escapeHTML(imageURL(movie.poster_path)): 'https://placehold.co/200x300'}" alt="Poster of ${escapeHTML(movie.title)}" width="200" height="300" loading="lazy">
         <div class="movie__information" data-js="movie-info">
-          <strong class="movie__title">${escapeHTML(movie.title)}<span class="movie__release-year"> (${movie.release_date ? movie.release_date.substr(0,4): 'Unknown date'})</span></strong>
-          <div class="movie__genres">${movie.genre_ids ? movie.genre_ids.map(id => `<span class="movie__genre">${genres[id]}</span>`).join(' | '): ''}</div>
+          <strong class="movie__title">${escapeHTML(movie.title)}<span class="movie__release-year"> (${escapeHTML(releaseYear)})</span></strong>
+          <div class="movie__genres">${genreNames.map(name => `<span class="movie__genre">${escapeHTML(name)}</span>`).join(' | ')}</div>
           <div class="movie__vote-line">Average vote: <span class="movie__vote">${movie.vote_average.toFixed(1)}</span></div>
           <div class="movie__overview">${escapeHTML(movie.overview)}</div>
           <button class="toggle-details" data-js="toggle-details" aria-expanded="false" aria-controls="movie-${movie.id}-details" aria-label="Details">

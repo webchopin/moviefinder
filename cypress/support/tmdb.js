@@ -3,7 +3,8 @@ const movie = id => ({
     title: `Movie ${id}`,
     poster_path: '/poster.jpg',
     release_date: '2026-01-01',
-    genre_ids: [28],
+    // 12 is missing from the mocked genres list
+    genre_ids: [28, 12],
     vote_average: 7.5,
     overview: `Overview of movie ${id}`,
 });
