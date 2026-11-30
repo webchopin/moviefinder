@@ -14,7 +14,7 @@ describe('Movie', function() {
         .and('have.attr', 'loading', 'lazy');
       cy.get('.movie__title').should('contain', 'Movie 1');
       cy.get('.movie__release-year').should('contain', '2026');
-      cy.get('.movie__genres').should('contain', 'Action');
+      cy.get('.movie__genres').should('have.text', 'Action');
       cy.get('.movie__vote-line').should('contain', '7.5');
       cy.get('.movie__overview').should('contain', 'Overview of movie 1');
     });
